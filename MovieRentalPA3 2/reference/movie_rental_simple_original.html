@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Rental System - PA3 Starter GUI</title>
+  <style>
+    :root { font-family: Arial, Helvetica, sans-serif; color: #202830; background: #f6f7f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #253b53; color: white; padding: 18px max(18px, calc((100% - 1000px)/2)); }
+    header h1 { font-size: 23px; margin: 0 0 5px; }
+    header small { color: #dce7f3; }
+    main { max-width: 1000px; padding: 22px 18px 45px; margin: auto; }
+    .panel { background: white; padding: 20px; border: 1px solid #dde3e8; border-radius: 5px; margin-bottom: 16px; }
+    h2 { font-size: 19px; margin: 0 0 16px; }
+    h3 { font-size: 16px; margin: 0 0 12px; }
+    button, input, select { font: inherit; padding: 9px 11px; border-radius: 4px; }
+    button { border: 1px solid #2265a0; background: #2878b9; color: white; cursor: pointer; }
+    button:hover { background: #175b92; }
+    button.secondary { color: #253b53; background: white; border-color: #b9c6d1; }
+    button.secondary:hover { background: #eef3f7; }
+    button.danger { background: #a33b3b; border-color: #a33b3b; }
+    button:disabled { cursor: not-allowed; opacity: .5; }
+    input, select { border: 1px solid #b7c2ce; background: white; }
+    .fields, .nav, .actions { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+    .fields input { flex: 1 1 240px; }
+    .nav { margin-bottom: 16px; }
+    .nav button.active { background: #253b53; border-color: #253b53; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; border: 1px solid #dee4ea; padding: 11px; font-size: 14px; }
+    th { background: #eef2f5; }
+    .table-wrap { overflow-x: auto; }
+    .muted { color: #65717d; font-size: 14px; }
+    .notice { color: #13552a; background: #eef8ef; padding: 10px; border: 1px solid #c8e6cc; margin: 0 0 14px; border-radius: 4px; }
+    .hidden { display: none !important; }
+    .topline { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    footer { font-size: 12px; color: #6d7681; text-align: center; margin: 24px 0; }
+    @media (max-width: 600px) { th, td { padding: 8px; font-size: 13px; } .panel { padding: 14px; } }
+  </style>
+</head>
+<body>
+<header><h1>Online Movie Rental System</h1><small>CSE 305 PA3 — Simple GUI Prototype (Dummy Data)</small></header>
+<main>
+  <section class="panel" id="loginPanel">
+    <h2>Login</h2>
+    <div class="fields">
+      <input id="username" type="text" aria-label="Username" placeholder="Username" value="student">
+      <input id="password" type="password" aria-label="Password" placeholder="Password" value="123456">
+      <select id="role" aria-label="Role"><option value="customer">Customer</option><option value="representative">Customer Representative</option><option value="manager">Manager</option></select>
+      <button id="loginBtn">Login</button>
+    </div>
+    <p class="muted">Demo only: any nonempty username and password work. Role selection is for previewing the pages.</p>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="panel topline"><div><strong id="welcome"></strong><div class="muted">Demo data — no database connection</div></div><button class="secondary" id="logoutBtn">Logout</button></section>
+    <nav class="nav" id="navigation" aria-label="Main navigation"></nav>
+    <p id="message" class="notice hidden" role="status"></p>
+
+    <section class="panel view" id="moviesView">
+      <h2>Search Movies</h2>
+      <div class="fields" style="margin-bottom:15px"><input id="search" placeholder="Search by movie title or genre" aria-label="Search movies"><select id="genre" aria-label="Genre"><option value="">All genres</option><option>Action</option><option>Comedy</option><option>Drama</option><option>Sci-Fi</option></select><button id="searchBtn">Search</button><button class="secondary" id="resetBtn">Reset</button></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Title</th><th>Genre</th><th>Year</th><th>Available</th><th>Action</th></tr></thead><tbody id="movieRows"></tbody></table></div>
+    </section>
+
+    <section class="panel view hidden" id="queueView"><h2>My Rental Queue</h2><p class="muted">Movies you added to your queue.</p><div class="table-wrap"><table><thead><tr><th>Order</th><th>Title</th><th>Action</th></tr></thead><tbody id="queueRows"></tbody></table></div></section>
+
+    <section class="panel view hidden" id="rentalsView"><h2>My Rentals</h2><h3>Currently Rented</h3><div class="table-wrap"><table><thead><tr><th>Movie</th><th>Rental Date</th><th>Action</th></tr></thead><tbody id="rentalRows"></tbody></table></div><h3 style="margin-top:24px">Rental History</h3><div class="table-wrap"><table><thead><tr><th>Movie</th><th>Rental Date</th><th>Returned Date</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+
+    <section class="panel view hidden" id="recommendationsView"><h2>Movie Recommendations</h2><p class="muted">Sample recommendations (not generated by a recommendation algorithm).</p><div class="table-wrap"><table><thead><tr><th>Title</th><th>Genre</th><th>Year</th></tr></thead><tbody id="recommendationRows"></tbody></table></div></section>
+
+    <section class="panel view hidden" id="customersView"><h2>Customer Management</h2><p class="muted">Sample customer data. Database CRUD can be implemented later with JDBC.</p><div class="table-wrap"><table><thead><tr><th>Account No.</th><th>Name</th><th>Email</th><th>Plan</th></tr></thead><tbody><tr><td>101</td><td>Alice Smith</td><td>alice@example.com</td><td>Basic</td></tr><tr><td>102</td><td>Bob Johnson</td><td>bob@example.com</td><td>Premium</td></tr></tbody></table></div></section>
+
+    <section class="panel view hidden" id="inventoryView"><h2>Movie Inventory</h2><p class="muted">Manager view with sample inventory.</p><div class="table-wrap"><table><thead><tr><th>ID</th><th>Title</th><th>Genre</th><th>Copies Available</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></section>
+  </div>
+  <footer>PA3 GUI demonstration • HTML + CSS + JavaScript only • No server required</footer>
+</main>
+<script>
+  'use strict';
+  const movies = [
+    {id:1,title:'The Matrix',genre:'Sci-Fi',year:1999,copies:3},
+    {id:2,title:'Toy Story',genre:'Comedy',year:1995,copies:2},
+    {id:3,title:'Inception',genre:'Sci-Fi',year:2010,copies:1},
+    {id:4,title:'The Dark Knight',genre:'Action',year:2008,copies:2},
+    {id:5,title:'Forrest Gump',genre:'Drama',year:1994,copies:2},
+    {id:6,title:'The Truman Show',genre:'Drama',year:1998,copies:1}
+  ];
+  let queue=[], rented=[], history=[{id:5,date:'2026-10-10',returned:'2026-10-15'}], role='customer', currentView='movies';
+  const $=id=>document.getElementById(id);
+  function showMessage(msg){$('message').textContent=msg;$('message').classList.remove('hidden');}
+  function clearMessage(){$('message').classList.add('hidden');}
+  function date(){return new Date().toISOString().slice(0,10);}
+  function name(id){return movies.find(m=>m.id===id).title;}
+  function cell(text){const td=document.createElement('td');td.textContent=String(text);return td;}
+  function empty(tbody,count,txt){const tr=document.createElement('tr'),td=cell(txt);td.colSpan=count;tr.append(td);tbody.append(tr);}
+  function actionBtn(text, fn, cls=''){const b=document.createElement('button');b.textContent=text;if(cls)b.className=cls;b.addEventListener('click',fn);return b;}
+  function addRow(tbody, values, action){const tr=document.createElement('tr');values.forEach(v=>tr.append(cell(v)));const last=document.createElement('td');if(action)last.append(action);tr.append(last);tbody.append(tr);}
+  function renderMovies(){const tbody=$('movieRows');tbody.replaceChildren();const q=$('search').value.trim().toLowerCase(),genre=$('genre').value;const filtered=movies.filter(m=>(!q||(m.title+' '+m.genre).toLowerCase().includes(q))&&(!genre||m.genre===genre));if(!filtered.length)empty(tbody,6,'No movies found.');filtered.forEach(m=>{const b=actionBtn(queue.includes(m.id)?'In queue':'Add to Queue',()=>{if(!queue.includes(m.id)){queue.push(m.id);showMessage(m.title+' added to queue.');renderAll();}});b.disabled=queue.includes(m.id)||m.copies===0;addRow(tbody,[m.id,m.title,m.genre,m.year,m.copies>0?'Yes':'No'],b);});}
+  function renderQueue(){const tbody=$('queueRows');tbody.replaceChildren();if(!queue.length){empty(tbody,3,'Your queue is empty.');return;}queue.forEach((id,i)=>{const tr=document.createElement('tr');tr.append(cell(i+1),cell(name(id)));const td=document.createElement('td');td.className='actions';const up=actionBtn('Up',()=>move(i,-1),'secondary');up.disabled=i===0;const down=actionBtn('Down',()=>move(i,1),'secondary');down.disabled=i===queue.length-1;td.append(up,down,actionBtn('Rent',()=>rent(id)),actionBtn('Remove',()=>{queue=queue.filter(x=>x!==id);renderAll();},'secondary'));tr.append(td);tbody.append(tr);});}
+  function move(i,d){[queue[i],queue[i+d]]=[queue[i+d],queue[i]];renderAll();}
+  function rent(id){const m=movies.find(x=>x.id===id);if(m.copies<=0){showMessage('No available copies.');return;}m.copies--;queue=queue.filter(x=>x!==id);rented.push({id,date:date()});showMessage('Rented '+m.title+'.');renderAll();}
+  function returnRental(index){const item=rented.splice(index,1)[0];movies.find(x=>x.id===item.id).copies++;history.unshift({...item,returned:date()});showMessage('Returned '+name(item.id)+'.');renderAll();}
+  function renderRentals(){const tbody=$('rentalRows');tbody.replaceChildren();if(!rented.length)empty(tbody,3,'You have no active rentals.');rented.forEach((r,i)=>addRow(tbody,[name(r.id),r.date],actionBtn('Return',()=>returnRental(i))));const h=$('historyRows');h.replaceChildren();if(!history.length)empty(h,3,'No rental history.');history.forEach(r=>{const tr=document.createElement('tr');[name(r.id),r.date,r.returned].forEach(v=>tr.append(cell(v)));h.append(tr);});}
+  function renderRecommendations(){const tbody=$('recommendationRows');tbody.replaceChildren();movies.slice(0,3).forEach(m=>{const tr=document.createElement('tr');[m.title,m.genre,m.year].forEach(v=>tr.append(cell(v)));tbody.append(tr);});}
+  function renderInventory(){const tbody=$('inventoryRows');tbody.replaceChildren();movies.forEach(m=>{const tr=document.createElement('tr');[m.id,m.title,m.genre,m.copies].forEach(v=>tr.append(cell(v)));tbody.append(tr);});}
+  function renderAll(){renderMovies();renderQueue();renderRentals();renderRecommendations();renderInventory();}
+  const pages={customer:[['movies','Search Movies'],['queue','My Queue'],['rentals','My Rentals'],['recommendations','Recommendations']],representative:[['customers','Customers'],['movies','Movie Search']],manager:[['inventory','Movie Inventory'],['customers','Customers']]};
+  function openView(id){currentView=id;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('hidden',e.id!==id+'View'));document.querySelectorAll('#navigation button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));clearMessage();}
+  function login(){const user=$('username').value.trim();if(!user||!$('password').value){alert('Please enter a username and password.');return;}role=$('role').value;$('loginPanel').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent='Welcome, '+user+' ('+({customer:'Customer',representative:'Customer Representative',manager:'Manager'}[role])+')';$('navigation').replaceChildren();pages[role].forEach(([id,label])=>{const b=actionBtn(label,()=>openView(id));b.dataset.page=id;$('navigation').append(b);});renderAll();openView(pages[role][0][0]);}
+  $('loginBtn').addEventListener('click',login);
+  $('password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+  $('logoutBtn').addEventListener('click',()=>{$('app').classList.add('hidden');$('loginPanel').classList.remove('hidden');clearMessage();});
+  $('searchBtn').addEventListener('click',renderMovies);
+  $('search').addEventListener('input',renderMovies);
+  $('genre').addEventListener('change',renderMovies);
+  $('resetBtn').addEventListener('click',()=>{$('search').value='';$('genre').value='';renderMovies();});
+</script>
+</body>
+</html>
