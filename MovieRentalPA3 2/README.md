@@ -4,4 +4,3 @@ Import this directory into Eclipse as an existing Maven project. The [team READM
 
 - [User guide](../docs/USER_GUIDE.md)
 - [Database design and E-R diagram](../docs/DESIGN.md)
-- [Submission WAR](../MovieRentalPA3.war)
