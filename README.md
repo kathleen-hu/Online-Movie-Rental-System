@@ -12,7 +12,7 @@ Developed as a group project for CSE 305: Database Systems at Stony Brook Univer
 - Created the MySQL database dump and wrote parameterized SQL queries, transactions, stored procedures, and views.
 - Documented SQL transaction and recorded execution results.
 - Implemented Java classes and DAOs for movies, actors, orders, accounts, customers, and employees.
-- Built the GUI using JSP and HTML.
+- Developed and modified the GUI using JSP and HTML.
   
 ## Repository contents
 - `MovieRentalPA3 2/` — the Maven project (pom.xml, Java, Servlet and JSP source)
