@@ -36,7 +36,7 @@ CREATE USER IF NOT EXISTS 'pa3_user'@'localhost' IDENTIFIED BY 'YOUR_OWN_PASSWOR
 GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE ON `3Movies4Rent`.* TO 'pa3_user'@'localhost';
 FLUSH PRIVILEGES;
 ```
-3. Authenticate the database account over a local TLS connection before the first website login. Repeat after restarting MySQL. The supplied WAR uses an unencrypted loopback JDBC connection and relies on MySQL’s authentication cache. This query also checks the availability view. The demo contains three movies.
+3. Authenticate the database account over a local TLS connection before the first website login. Repeat after restarting MySQL. The application uses a local JDBC connection and relies on MySQL's authentication cache. This query also checks the availability view. The demo contains three movies.
    `mysql --protocol=TCP --ssl-mode=REQUIRED -h 127.0.0.1 -P 3306 -u pa3_user -p -D 3Movies4Rent -e "SELECT COUNT(*) FROM V_MOVIE_AVAILABILITY"`
 
 ### Back up the database
