@@ -9,7 +9,7 @@ Developed as a group project for CSE 305: Database Systems at Stony Brook Univer
   
 ## My Contributions
 - E-R model rationale and MySQL relational schema design.
-- SQL queries, transactions, stored procedures, and views.
+- Parameterized SQL queries, transactions, stored procedures, and views for rental operations, account management, reporting, and movie recommendations. 
 - Java backend development using JDBC, DAOs, and Servlets.
 - JSP/HTML interface modifications and backend integration.
 
