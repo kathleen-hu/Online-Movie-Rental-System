@@ -17,7 +17,6 @@ Developed as a group project for CSE 305: Database Systems at Stony Brook Univer
 ## Repository contents
 - `MovieRentalPA3 2/` — the Maven project (pom.xml, Java, Servlet and JSP source)
 - `3Movies4Rent.sql` — MySQL dump (tables, data, view, stored procedures, login accounts)
-- [MovieRentalPA3.war](MovieRentalPA3.war) — deployable WAR file with Java sources
 - [Database design and E-R diagram](docs/DESIGN.md) — relationships, functional dependencies, constraints and query design
 - [User guide](docs/USER_GUIDE.md) — instructions for customers, representatives and managers
 
