@@ -1,11 +1,17 @@
 # 3Movies4Rent - Online Movie Rental System
 Developed as a group project for CSE 305: Database Systems at Stony Brook University.
 
-## Contributers 
+## Project Team 
 - Kathleen Hu 
 - Kefei Zhang 
 - Rishabh Mittal 
-- Benjamin Yannotta 
+- Benjamin Yannotta
+  
+## My Contributions
+- E-R model rationale and MySQL relational schema design.
+- SQL queries, transactions, stored procedures, and views.
+- Java backend development using JDBC, DAOs, and Servlets.
+- JSP/HTML interface modifications and backend integration.
 
 ## Repository contents
 - `MovieRentalPA3 2/` — the Maven project (pom.xml, Java, Servlet and JSP source)
